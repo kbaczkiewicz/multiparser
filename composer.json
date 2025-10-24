@@ -1,0 +1,24 @@
+{
+    "name": "kbaczkiewicz/multiparser",
+    "description": "Parser that allows defining schema and validating documents against given schema. Created as a solution for excessive number of DTOs in mapping/parsing scenarios",
+    "type": "library",
+    "require": {
+        "flow-php/etl": "^0.25.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.4"
+    },
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "Statscore\\Multiparser\\": "src/",
+            "Tests\\Statscore\\Multiparser\\": "tests/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Kamil Bączkiewicz"
+        }
+    ],
+    "minimum-stability": "stable"
+}
