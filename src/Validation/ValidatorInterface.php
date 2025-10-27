@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Kbaczkiewicz\Multiparser\Validation;
 
-use Kbaczkiewicz\Multiparser\Schema\SchemaInterface;
+use Kbaczkiewicz\Multiparser\Schema\TypedSchema;
 
 interface ValidatorInterface
 {
-    public function validate(array $data, SchemaInterface $schema): Result;
+    public function validate(array $data, TypedSchema $schema): void;
 }

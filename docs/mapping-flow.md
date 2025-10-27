@@ -1,4 +1,4 @@
-# 🧩 Mapping Flow Overview
+# Mapping Flow Overview
 
 ## Purpose
 
@@ -10,7 +10,7 @@ Its only goal is to move data **from one structure to another** in a determinist
 
 ---
 
-## ⚙️ Components
+## ⚙Components
 
 ### 1. `SchemaIn` — Input Schema
 Describes the structure and expected types of the input data.  
@@ -27,7 +27,7 @@ A declarative set of transformation rules that describe *where each value is rea
 $inPath => $outPath
 ```
 
-#### ✅ Example
+#### Example
 ```php
 new MappingDefinition([
   'id' => 'id',
@@ -43,9 +43,9 @@ This means:
 
 ---
 
-## 🧠 Core Components
+## Core Components
 
-### 🧩 `FieldValueExtractor`
+### `FieldValueExtractor`
 Reads values from nested associative arrays according to dot-based paths such as `drivers.*.bio.firstName`.
 
 #### Features
@@ -63,7 +63,7 @@ $extractor->extract($input, 'drivers.*.bio.firstName');
 
 ---
 
-### 🧩 `DataAssigner`
+### `DataAssigner`
 Writes values into the output array according to the given path.  
 It recursively constructs intermediate arrays and synchronizes list indices when wildcards are used.
 
@@ -80,7 +80,7 @@ $assigner->assign($output, 'participants.0.firstName', 'Lewis');
 
 ---
 
-### 🧩 `DataMapper`
+### `DataMapper`
 Coordinates the mapping process.
 
 ```php
@@ -107,7 +107,7 @@ final readonly class DataMapper
 
 ---
 
-## 🚀 Mapping Flow (Step-by-Step)
+## Mapping Flow (Step-by-Step)
 
 1. **Iterate over mapping rules**
    ```php
@@ -151,22 +151,7 @@ These errors guarantee deterministic behaviour:
 
 ---
 
-## 🧪 Testing Strategy
-
-All tests follow `#[Test]` + `#[DataProvider]` structure.
-
-| Category | Example |
-|-----------|----------|
-| ✅ Simple field | `'id' => 'id'` |
-| ✅ Renamed field | `'circuitName' => 'venue'` |
-| ✅ List field | `'drivers.*.bio.firstName' => 'participants.*.firstName'` |
-| ✅ Struct mapping | `'sessionTimes.q1' => 'session.q1'` |
-| ❌ Missing path | throws `MissingSourcePathError` |
-| ❌ Invalid structure | throws `UnexpectedStructureError` |
-
----
-
-## 🧩 Summary
+## Summary
 
 The Mapping Layer translates data from **SchemaIn → SchemaOut** using declarative `MappingDefinition` rules.  
 It relies on two simple primitives — **extract** and **assign** — ensuring pure, deterministic, and fail-fast data movement.

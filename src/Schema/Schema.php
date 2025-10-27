@@ -23,10 +23,7 @@ final readonly class Schema
     {
     }
 
-    /**
-     * @return array<string, Type>
-     */
-    public function typed(): array
+    public function typed(): TypedSchema
     {
         $typed = [];
 
@@ -34,7 +31,7 @@ final readonly class Schema
             $typed[$field->name] = $this->mapFieldToType($field);
         }
 
-        return $typed;
+        return new TypedSchema($typed);
     }
 
     private function mapFieldToType(Field|ComplexField $field): Type
@@ -60,7 +57,7 @@ final readonly class Schema
             $typedStruct[$subField->name] = $this->mapFieldToType($subField);
         }
 
-        $typedStruct = type_structure($typedStruct);
+        $typedStruct = type_structure($typedStruct, allow_extra: true);
 
         return FieldType::List === $field->type ? type_list($typedStruct) : $typedStruct;
     }

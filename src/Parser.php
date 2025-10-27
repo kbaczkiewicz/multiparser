@@ -4,14 +4,12 @@ declare(strict_types=1);
 
 namespace Kbaczkiewicz\Multiparser;
 
-use Kbaczkiewicz\Multiparser\Schema\SchemaInterface;
-
 class Parser
 {
-    public function transform(
+    public function parse(
         array $input,
-        SchemaInterface $inputSchema,
-        SchemaInterface $outputSchema
+        array $inputSchema,
+        array $outputSchema
     ): array {
     }
 }

@@ -35,7 +35,7 @@ final class SchemaTest extends TestCase
     #[DataProvider('provideSimpleSchema')]
     public function it_types_simple_fields_correctly(Schema $schema, array $passingData): void
     {
-        $typed = $schema->typed();
+        $typed = $schema->typed()->data;
 
         $this->assertIsArray($typed);
         $this->assertCount(count($schema->definition), $typed);
@@ -71,7 +71,7 @@ final class SchemaTest extends TestCase
     #[DataProvider('provideSchemaWithList')]
     public function it_types_list_fields_correctly(Schema $schema, array $passingData): void
     {
-        $typed = $schema->typed();
+        $typed = $schema->typed()->data;
 
         $this->assertArrayHasKey('drivers', $typed);
         $this->assertInstanceOf(Type::class, $typed['drivers']);
@@ -103,7 +103,7 @@ final class SchemaTest extends TestCase
     #[DataProvider('provideSchemaWithStruct')]
     public function it_types_struct_fields_correctly(Schema $schema, array $passingData): void
     {
-        $typed = $schema->typed();
+        $typed = $schema->typed()->data;
 
         $this->assertArrayHasKey('sessionTimes', $typed);
         $this->assertInstanceOf(Type::class, $typed['sessionTimes']);
@@ -146,7 +146,7 @@ final class SchemaTest extends TestCase
     #[DataProvider('provideSchemaWithNestedStructAndList')]
     public function it_types_nested_struct_and_list_correctly(Schema $schema, array $passingData): void
     {
-        $typed = $schema->typed();
+        $typed = $schema->typed()->data;
 
         $this->assertCount(3, $typed);
         $this->assertContainsOnlyInstancesOf(Type::class, $typed);
