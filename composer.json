@@ -12,8 +12,8 @@
     "license": "proprietary",
     "autoload": {
         "psr-4": {
-            "Statscore\\Multiparser\\": "src/",
-            "Tests\\Statscore\\Multiparser\\": "tests/"
+            "Kbaczkiewicz\\Multiparser\\": "src/",
+            "Tests\\Kbaczkiewicz\\Multiparser\\": "tests/"
         }
     },
     "authors": [

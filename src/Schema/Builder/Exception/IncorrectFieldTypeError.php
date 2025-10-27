@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Statscore\Multiparser\Schema\Builder\Exception;
+namespace Kbaczkiewicz\Multiparser\Schema\Builder\Exception;
 
 final class IncorrectFieldTypeError extends SchemaIsIncorrectException
 {

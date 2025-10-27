@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Statscore\Multiparser\Schema;
+namespace Kbaczkiewicz\Multiparser\Schema;
 
 class ComplexField
 {

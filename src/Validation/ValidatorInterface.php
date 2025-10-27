@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Statscore\Multiparser\Validation;
+namespace Kbaczkiewicz\Multiparser\Validation;
 
-use Statscore\Multiparser\Schema\SchemaInterface;
+use Kbaczkiewicz\Multiparser\Schema\SchemaInterface;
 
 interface ValidatorInterface
 {

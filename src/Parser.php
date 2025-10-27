@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Statscore\Multiparser;
+namespace Kbaczkiewicz\Multiparser;
 
-use Statscore\Multiparser\Schema\SchemaInterface;
+use Kbaczkiewicz\Multiparser\Schema\SchemaInterface;
 
 class Parser
 {

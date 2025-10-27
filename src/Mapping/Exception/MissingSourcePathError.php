@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Statscore\Multiparser\Mapping\Exception;
+namespace Kbaczkiewicz\Multiparser\Mapping\Exception;
 
 final class MissingSourcePathError extends MappingResolutionError
 {

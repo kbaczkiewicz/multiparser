@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Tests\Statscore\Multiparser\Mapping;
+namespace Tests\Kbaczkiewicz\Multiparser\Mapping;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Statscore\Multiparser\Mapping\DataMapper;
-use Statscore\Multiparser\Mapping\DataAssigner;
-use Statscore\Multiparser\Mapping\Exception\MissingSourcePathError;
-use Statscore\Multiparser\Mapping\Exception\UnexpectedEmptyListError;
-use Statscore\Multiparser\Mapping\FieldValueExtractor;
-use Statscore\Multiparser\Mapping\MappingDefinition;
+use Kbaczkiewicz\Multiparser\Mapping\DataMapper;
+use Kbaczkiewicz\Multiparser\Mapping\DataAssigner;
+use Kbaczkiewicz\Multiparser\Mapping\Exception\MissingSourcePathError;
+use Kbaczkiewicz\Multiparser\Mapping\Exception\UnexpectedEmptyListError;
+use Kbaczkiewicz\Multiparser\Mapping\FieldValueExtractor;
+use Kbaczkiewicz\Multiparser\Mapping\MappingDefinition;
 
 final class DataMapperTest extends TestCase
 {

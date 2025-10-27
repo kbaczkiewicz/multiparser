@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Statscore\Multiparser\Schema\Builder;
+namespace Kbaczkiewicz\Multiparser\Schema\Builder;
 
-use Statscore\Multiparser\Schema\Schema;
+use Kbaczkiewicz\Multiparser\Schema\Schema;
 
 final readonly class SchemaFactory
 {

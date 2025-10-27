@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Statscore\Multiparser\Mapping;
+namespace Kbaczkiewicz\Multiparser\Mapping;
 
-use Statscore\Multiparser\Mapping\Exception\MissingSourcePathError;
-use Statscore\Multiparser\Mapping\Exception\UnexpectedEmptyListError;
-use Statscore\Multiparser\Mapping\Exception\UnexpectedStructureError;
+use Kbaczkiewicz\Multiparser\Mapping\Exception\MissingSourcePathError;
+use Kbaczkiewicz\Multiparser\Mapping\Exception\UnexpectedEmptyListError;
+use Kbaczkiewicz\Multiparser\Mapping\Exception\UnexpectedStructureError;
 
 final class FieldValueExtractor
 {

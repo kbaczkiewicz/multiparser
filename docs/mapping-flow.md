@@ -1,137 +1,185 @@
-# Mapping Flow Overview
+# 🧩 Mapping Flow Overview
 
 ## Purpose
 
-This document describes the conceptual flow of the **Mapping Layer** in the Multiparser application.  
-The mapping layer is a pure data transformation process — it converts structured data **A** (input) into structured data **B** (output), based on declarative mapping rules.
+This document describes the conceptual and runtime flow of the **Mapping Layer** in the Multiparser application.  
+The mapping layer is a **pure data transformation process** — it converts structured data **A (input)** into structured data **B (output)**, based on **declarative mapping rules**.
+
+It performs no validation, normalization, or type enforcement — these are handled in the Schema Layer.  
+Its only goal is to move data **from one structure to another** in a deterministic and fail-fast manner.
 
 ---
 
-## Components
+## ⚙️ Components
 
-### 1. Input Schema (`SchemaIn`)
-Defines the structure and expected fields of the input data.  
-Each field may be simple (`string`, `int`, etc.) or complex (`list`, `struct`).
+### 1. `SchemaIn` — Input Schema
+Describes the structure and expected types of the input data.  
+Each field may be **simple** (`string`, `int`, `bool`, `datetime`) or **complex** (`list`, `struct`).
 
-### 2. Output Schema (`SchemaOut`)
+### 2. `SchemaOut` — Output Schema
 Defines the structure of the desired output data.  
-Used as the blueprint for the mapping result.
+Used as a **blueprint** for validating or shaping the mapped result.
 
-### 3. Mapping Definition (`MappingDefinition`)
-A declarative list of transformation rules:
+### 3. `MappingDefinition`
+A declarative set of transformation rules that describe *where each value is read from* and *where it should go*.
+
 ```php
-$outPath => $inPath
+$inPath => $outPath
 ```
 
-Example:
+#### ✅ Example
 ```php
-[
+new MappingDefinition([
   'id' => 'id',
-  'venue' => 'circuitName',
-  'participants.*.firstName' => 'drivers.*.bio.firstName',
-  'participants.*.lastName' => 'drivers.*.bio.lastName'
-]
+  'circuitName' => 'venue',
+  'drivers.*.bio.firstName' => 'participants.*.firstName',
+  'drivers.*.bio.lastName'  => 'participants.*.lastName',
+  'drivers.*.number'        => 'participants.*.number',
+]);
 ```
 
-### 4. Field Value Extractor (`FieldValueExtractor`)
-Reads values from the input data according to a path, such as `drivers.*.bio.firstName`.
-- Handles nested structures (`.`)
-- Supports wildcards (`*`) to extract arrays of values
+This means:
+> Take each value from the **input path** on the left and assign it to the **output path** on the right.
 
-Example:
+---
+
+## 🧠 Core Components
+
+### 🧩 `FieldValueExtractor`
+Reads values from nested associative arrays according to dot-based paths such as `drivers.*.bio.firstName`.
+
+#### Features
+- Supports nested structures (`.`)  
+- Supports wildcards (`*`) — iterates over lists  
+- Throws **fail-fast exceptions** when data is inconsistent:
+  - `MissingSourcePathError` — if a key in the path doesn’t exist
+  - `UnexpectedStructureError` — if a value expected to be an array isn’t
+
+#### Example
 ```php
-extract('drivers.*.bio.firstName') 
+$extractor->extract($input, 'drivers.*.bio.firstName');
 // → ['Lewis', 'George']
 ```
 
-### 5. Data Assigner (`assignByPath`)
-Builds the output structure dynamically using dot-based paths.
-- Supports both static (`drivers.0.name`) and wildcard-expanded (`drivers.*.name`) paths
-- Recursively constructs nested arrays
+---
 
-Example:
+### 🧩 `DataAssigner`
+Writes values into the output array according to the given path.  
+It recursively constructs intermediate arrays and synchronizes list indices when wildcards are used.
+
+#### Features
+- Creates nested structures on the fly
+- Expands wildcards (`.*.` → `.0.`, `.1.`, …)
+- Handles empty lists gracefully
+- Does **not** mutate input arrays — all writes go into `$output`
+
+#### Example
 ```php
-assignByPath($output, 'participants.0.firstName', 'Lewis');
+$assigner->assign($output, 'participants.0.firstName', 'Lewis');
 ```
 
 ---
 
-## Mapping Process
+### 🧩 `DataMapper`
+Coordinates the mapping process.
 
-### Step-by-step flow
+```php
+final readonly class DataMapper
+{
+    public function __construct(
+        private FieldValueExtractor $extractor,
+        private DataAssigner $assigner,
+    ) {}
+
+    public function map(MappingDefinition $definition, array $input): array
+    {
+        $output = [];
+
+        foreach ($definition->rules as $inPath => $outPath) {
+            $value = $this->extractor->extract($input, $inPath);
+            $this->assigner->assign($output, $outPath, $value);
+        }
+
+        return $output;
+    }
+}
+```
+
+---
+
+## 🚀 Mapping Flow (Step-by-Step)
 
 1. **Iterate over mapping rules**
    ```php
-   foreach ($definition->rules as $outPath => $inPath)
+   foreach ($definition->rules as $inPath => $outPath)
    ```
 
-2. **Extract input values**
+2. **Extract value from input**
    ```php
    $value = $extractor->extract($input, $inPath);
    ```
+   - Traverses nested arrays using dot notation  
+   - Handles wildcards (`*`) recursively  
+   - Throws `MissingSourcePathError` if a key doesn’t exist  
+   - Throws `UnexpectedStructureError` if structure is invalid
+   - Throws `UnexpectedEmptyListError` if list under wildcards is empty
 
-3. **Detect wildcard mappings**
-   If the output path contains `.*.`, expand and synchronize array indices:
+3. **Assign extracted value to output**
    ```php
-   if (is_array($value) && str_contains($outPath, '.*.')) {
-       foreach ($value as $index => $item) {
-           $path = str_replace('.*.', ".{$index}.", $outPath);
-           assignByPath($output, $path, $item);
-       }
-   } else {
-       assignByPath($output, $outPath, $value);
-   }
+   $assigner->assign($output, $outPath, $value);
    ```
+   - Automatically expands wildcards  
+   - Creates nested nodes when missing  
+   - Preserves element indices  
 
-4. **Repeat for all rules**  
-   Each extracted value is assigned to the corresponding output path.
-
----
-
-## Example
-
-### Input
-```json
-{
-  "drivers": [
-    { "bio": { "firstName": "Lewis", "lastName": "Hamilton" } },
-    { "bio": { "firstName": "George", "lastName": "Russell" } }
-  ]
-}
-```
-
-### Mapping
-```json
-{
-  "participants.*.firstName": "drivers.*.bio.firstName",
-  "participants.*.lastName": "drivers.*.bio.lastName"
-}
-```
-
-### Output
-```json
-{
-  "participants": [
-    { "firstName": "Lewis", "lastName": "Hamilton" },
-    { "firstName": "George", "lastName": "Russell" }
-  ]
-}
-```
+4. **Repeat for all mapping rules**  
+   Final result is a fully built output structure matching `SchemaOut`.
 
 ---
 
-## Key Principles
+## 💣 Fail-Fast Error Handling
 
-| Principle | Description |
-|------------|-------------|
-| **Declarative** | Mappings are configuration, not code. |
-| **Structural** | Works recursively on complex fields (`list`, `struct`). |
-| **Synchronous** | Wildcards (`*`) preserve element index alignment. |
-| **Pure** | No validation, no type coercion, only data movement. |
+| Exception                  | Trigger                               | Example                                    |
+|----------------------------|---------------------------------------|--------------------------------------------|
+| `MissingSourcePathError`   | Source key does not exist in input    | Path `drivers.*.bio.age` not found         |
+| `UnexpectedStructureError` | A node expected to be an array is not | `drivers` is a string instead of an array  |
+| `UnexpectedEmptyListError` | A node expected to be an array empty  | `drivers.*` is empty                       |
+| `MappingResolutionError`   | Base abstract for all mapping errors  | All mapping-related issues inherit from it |
+
+These errors guarantee deterministic behaviour:  
+> Invalid or inconsistent input structures never produce silent `null` values.
 
 ---
 
-## Summary
+## 🧪 Testing Strategy
 
-The Mapping Layer translates data from `SchemaIn` to `SchemaOut` by reading (`extract`) and assigning (`assignByPath`) values based on mapping rules.  
-It operates on fully dynamic, nested data structures, preserving index relationships for lists and nested structs.
+All tests follow `#[Test]` + `#[DataProvider]` structure.
+
+| Category | Example |
+|-----------|----------|
+| ✅ Simple field | `'id' => 'id'` |
+| ✅ Renamed field | `'circuitName' => 'venue'` |
+| ✅ List field | `'drivers.*.bio.firstName' => 'participants.*.firstName'` |
+| ✅ Struct mapping | `'sessionTimes.q1' => 'session.q1'` |
+| ❌ Missing path | throws `MissingSourcePathError` |
+| ❌ Invalid structure | throws `UnexpectedStructureError` |
+
+---
+
+## 🧩 Summary
+
+The Mapping Layer translates data from **SchemaIn → SchemaOut** using declarative `MappingDefinition` rules.  
+It relies on two simple primitives — **extract** and **assign** — ensuring pure, deterministic, and fail-fast data movement.
+
+```mermaid
+flowchart TD
+    A[Input Data] -->|extract| B(FieldValueExtractor)
+    B -->|value(s)| C(DataAssigner)
+    C --> D[Output Data]
+    A -.->|rules| E(MappingDefinition)
+    E --> B
+    E --> C
+    style A fill:#e1f5fe,stroke:#0288d1
+    style D fill:#f1f8e9,stroke:#689f38
+    style E fill:#fff3e0,stroke:#f57c00
+```

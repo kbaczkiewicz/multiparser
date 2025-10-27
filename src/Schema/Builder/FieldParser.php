@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Statscore\Multiparser\Schema\Builder;
+namespace Kbaczkiewicz\Multiparser\Schema\Builder;
 
-use Statscore\Multiparser\Schema\FieldType;
-use Statscore\Multiparser\Schema\ComplexField;
-use Statscore\Multiparser\Schema\Field;
-use Statscore\Multiparser\Schema\Builder\Exception\FieldTypeMissingError;
-use Statscore\Multiparser\Schema\Builder\Exception\IncorrectFieldTypeError;
-use Statscore\Multiparser\Schema\Builder\Exception\EmptyComplexFieldElementsListError;
+use Kbaczkiewicz\Multiparser\Schema\FieldType;
+use Kbaczkiewicz\Multiparser\Schema\ComplexField;
+use Kbaczkiewicz\Multiparser\Schema\Field;
+use Kbaczkiewicz\Multiparser\Schema\Builder\Exception\FieldTypeMissingError;
+use Kbaczkiewicz\Multiparser\Schema\Builder\Exception\IncorrectFieldTypeError;
+use Kbaczkiewicz\Multiparser\Schema\Builder\Exception\EmptyComplexFieldElementsListError;
 
 final readonly class FieldParser
 {

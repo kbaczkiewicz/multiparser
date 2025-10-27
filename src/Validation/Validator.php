@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Statscore\Multiparser\Validation;
+namespace Kbaczkiewicz\Multiparser\Validation;
 
 final readonly class Validator
 {

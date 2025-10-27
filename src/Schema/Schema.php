@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Statscore\Multiparser\Schema;
+namespace Kbaczkiewicz\Multiparser\Schema;
 
-use Statscore\Multiparser\Schema\Builder\Exception\IncorrectFieldTypeError;
+use Kbaczkiewicz\Multiparser\Schema\Builder\Exception\IncorrectFieldTypeError;
 use Flow\Types\Type;
 use function Flow\Types\DSL\type_string;
 use function Flow\Types\DSL\type_integer;
@@ -12,7 +12,7 @@ use function Flow\Types\DSL\type_boolean;
 use function Flow\Types\DSL\type_datetime;
 use function Flow\Types\DSL\type_list;
 use function Flow\Types\DSL\type_structure;
-use Statscore\Multiparser\Schema\Builder\Exception\EmptyComplexFieldElementsListError;
+use Kbaczkiewicz\Multiparser\Schema\Builder\Exception\EmptyComplexFieldElementsListError;
 
 final readonly class Schema
 {

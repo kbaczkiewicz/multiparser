@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Statscore\Multiparser\Schema;
+namespace Tests\Kbaczkiewicz\Multiparser\Schema;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Statscore\Multiparser\Schema\Schema;
-use Statscore\Multiparser\Schema\Field;
-use Statscore\Multiparser\Schema\ComplexField;
-use Statscore\Multiparser\Schema\FieldType;
+use Kbaczkiewicz\Multiparser\Schema\Schema;
+use Kbaczkiewicz\Multiparser\Schema\Field;
+use Kbaczkiewicz\Multiparser\Schema\ComplexField;
+use Kbaczkiewicz\Multiparser\Schema\FieldType;
 use Flow\Types\Type;
 
 final class SchemaTest extends TestCase

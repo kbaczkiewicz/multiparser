@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Statscore\Multiparser\Mapping;
+namespace Kbaczkiewicz\Multiparser\Mapping;
 
 final readonly class DataMapper
 {
