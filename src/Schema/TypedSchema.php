@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kbaczkiewicz\Multiparser\Schema;
 
+use Flow\Types\Exception\InvalidTypeException;
 use Flow\Types\Type;
 use function Flow\Types\DSL\type_structure;
 
@@ -14,6 +15,15 @@ final readonly class TypedSchema
      */
     public function __construct(public array $data)
     {
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     * @throws InvalidTypeException
+     */
+    public function assert(array $data): void
+    {
+        type_structure($this->data, allow_extra: true)->assert($data);
     }
 
     /**

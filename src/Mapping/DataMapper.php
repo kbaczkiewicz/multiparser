@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Kbaczkiewicz\Multiparser\Mapping;
 
+use Kbaczkiewicz\Multiparser\MappingDefinition;
+
 final readonly class DataMapper
 {
     public function __construct(private FieldValueExtractor $extractor, private DataAssigner $assigner)

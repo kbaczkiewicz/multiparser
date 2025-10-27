@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Tests\Kbaczkiewicz\Multiparser\Mapping;
 
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\TestCase;
-use Kbaczkiewicz\Multiparser\Mapping\DataMapper;
 use Kbaczkiewicz\Multiparser\Mapping\DataAssigner;
+use Kbaczkiewicz\Multiparser\Mapping\DataMapper;
 use Kbaczkiewicz\Multiparser\Mapping\Exception\MissingSourcePathError;
 use Kbaczkiewicz\Multiparser\Mapping\Exception\UnexpectedEmptyListError;
 use Kbaczkiewicz\Multiparser\Mapping\FieldValueExtractor;
-use Kbaczkiewicz\Multiparser\Mapping\MappingDefinition;
+use Kbaczkiewicz\Multiparser\MappingDefinition;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
 
 final class DataMapperTest extends TestCase
 {
@@ -70,7 +70,7 @@ final class DataMapperTest extends TestCase
     {
         yield [
             new MappingDefinition([
-                'drivers.*.bio.firstName' => 'participants.*.firstName',
+                'drivers.*.bio.firstName' => 'contestants.*.firstName',
             ]),
             [
                 'drivers' => [
@@ -79,7 +79,7 @@ final class DataMapperTest extends TestCase
                 ],
             ],
             [
-                'participants' => [
+                'contestants' => [
                     ['firstName' => 'Lewis'],
                     ['firstName' => 'George'],
                 ],
@@ -102,9 +102,9 @@ final class DataMapperTest extends TestCase
     {
         yield [
             new MappingDefinition([
-                'drivers.*.bio.firstName' => 'participants.*.firstName',
-                'drivers.*.bio.lastName'  => 'participants.*.lastName',
-                'drivers.*.number'        => 'participants.*.number',
+                'drivers.*.bio.firstName' => 'contestants.*.firstName',
+                'drivers.*.bio.lastName'  => 'contestants.*.lastName',
+                'drivers.*.number'        => 'contestants.*.number',
             ]),
             [
                 'drivers' => [
@@ -113,7 +113,7 @@ final class DataMapperTest extends TestCase
                 ],
             ],
             [
-                'participants' => [
+                'contestants' => [
                     ['firstName' => 'Lewis', 'lastName' => 'Hamilton', 'number' => 44],
                     ['firstName' => 'George', 'lastName' => 'Russell', 'number' => 63],
                 ],
@@ -188,7 +188,7 @@ final class DataMapperTest extends TestCase
     public static function provideEmptyListInput(): \Generator
     {
         yield [
-            new MappingDefinition(['drivers.*.bio.firstName' => 'participants.*.firstName']),
+            new MappingDefinition(['drivers.*.bio.firstName' => 'contestants.*.firstName']),
             ['drivers' => []],
         ];
     }

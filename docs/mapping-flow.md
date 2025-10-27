@@ -32,9 +32,9 @@ $inPath => $outPath
 new MappingDefinition([
   'id' => 'id',
   'circuitName' => 'venue',
-  'drivers.*.bio.firstName' => 'participants.*.firstName',
-  'drivers.*.bio.lastName'  => 'participants.*.lastName',
-  'drivers.*.number'        => 'participants.*.number',
+  'drivers.*.bio.firstName' => 'contestants.*.firstName',
+  'drivers.*.bio.lastName'  => 'contestants.*.lastName',
+  'drivers.*.number'        => 'contestants.*.number',
 ]);
 ```
 
@@ -75,7 +75,7 @@ It recursively constructs intermediate arrays and synchronizes list indices when
 
 #### Example
 ```php
-$assigner->assign($output, 'participants.0.firstName', 'Lewis');
+$assigner->assign($output, 'contestants.0.firstName', 'Lewis');
 ```
 
 ---

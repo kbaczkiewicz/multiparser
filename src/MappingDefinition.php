@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Kbaczkiewicz\Multiparser\Mapping;
+namespace Kbaczkiewicz\Multiparser;
 
 final readonly class MappingDefinition
 {
